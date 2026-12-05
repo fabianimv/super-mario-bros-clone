@@ -96,6 +96,15 @@ impl RealmWorld {
                     self.flame(events);
                 }
             }
+            RealmId::Volcano => {
+                if fire_pressed && self.player.tool_cooldown <= 0 {
+                    self.magma_blast(events);
+                    self.player.tool_cooldown = 18;
+                }
+                if spin_pressed {
+                    self.volcano_eruption(events);
+                }
+            }
         }
     }
 
@@ -495,6 +504,10 @@ impl RealmWorld {
             RealmId::Ice => {
                 self.fx(fxk::RING, cx, fy, fxc::ICE, 18);
                 self.fx(fxk::SPARKLE, cx, fy, fxc::WHITE, 12);
+            }
+            RealmId::Volcano => {
+                self.fx(fxk::RING, cx, fy, fxc::ORANGE, 18);
+                self.fx(fxk::BURST, cx, fy, fxc::RED, 14);
             }
         }
 

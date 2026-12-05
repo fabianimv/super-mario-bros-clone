@@ -33,9 +33,9 @@ function input(p: Partial<InputState> = {}): InputState {
 const SFX = new Set<string>(ALL_SFX);
 const BGM = new Set<string>(ALL_BGM);
 
-console.log(`=== VERIFICACIÓN REINOS ABIERTOS 3.8 (${jsEngine.version()}) ===`);
+console.log(`=== VERIFICACIÓN REINOS ABIERTOS 3.9 (${jsEngine.version()}) ===`);
 
-check(REALM_COUNT === 7, '7 reinos');
+check(REALM_COUNT === 8, '8 reinos');
 for (let i = 0; i < REALM_COUNT; i++) {
   const s = createRealmSession(i, jsEngine);
   const w = s.world;
@@ -302,7 +302,23 @@ for (let i = 0; i < REALM_COUNT; i++) {
   destroyRealmSession(s);
 }
 
-// Pesca en los siete reinos
+// R-8 Forja de Magma: Lanza de Magma (X) y Erupción (Y)
+{
+  const s = createRealmSession(7, jsEngine);
+  const w = s.world;
+  check(w.realm === 'volcano' && w.name === 'FORJA DE MAGMA', 'R-8: Forja de Magma');
+  for (let f = 0; f < 20; f++) stepRealmSession(s, input(), 700, 360);
+  const y0 = w.player.y;
+  let evs = stepRealmSession(s, input({ spin: true }), 700, 360);
+  check(evs.some((e) => e.type === 'sfx' && e.id === 'flame') && w.player.vy < -8, 'R-8: Y desata la Erupción hacia arriba');
+  for (let f = 0; f < 10; f++) stepRealmSession(s, input(), 700, 360);
+  check(w.player.y < y0 - 20, 'R-8: la Erupción eleva al jugador');
+  evs = stepRealmSession(s, input({ fire: true }), 700, 360);
+  check(evs.some((e) => e.type === 'sfx' && e.id === 'flame'), 'R-8: X lanza Magma');
+  destroyRealmSession(s);
+}
+
+// Pesca en los ocho reinos
 for (let i = 0; i < REALM_COUNT; i++) {
   const s = createRealmSession(i, jsEngine);
   const w = s.world;
@@ -542,4 +558,4 @@ if (failures > 0) {
   console.error(`\n✗ Fallaron ${failures} comprobaciones.`);
   process.exit(1);
 }
-console.log('\n✔ REINOS ABIERTOS 3.8: TODAS LAS PRUEBAS PASARON 🦀🌍');
+console.log('\n✔ REINOS ABIERTOS 3.9: TODAS LAS PRUEBAS PASARON 🦀🌍');

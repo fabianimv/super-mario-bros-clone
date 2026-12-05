@@ -10,6 +10,7 @@ pub(crate) mod ice;
 pub(crate) mod power;
 pub(crate) mod brawl;
 pub(crate) mod drill;
+pub(crate) mod volcano;
 mod fishing;
 mod interact;
 mod storm;
@@ -100,6 +101,7 @@ pub fn music_for(w: &RealmWorld) -> &'static str {
         RealmId::Clock => "clock",
         RealmId::Music => "symphony",
         RealmId::Ice => "aurora",
+        RealmId::Volcano => "caves",
     }
 }
 
@@ -490,6 +492,7 @@ impl RealmWorld {
         self.update_clock(&mut events);
         self.update_symphony(&mut events);
         self.update_glacier(&mut events);
+        self.update_volcano();
         self.update_star();
         self.explore();
         self.update_music();

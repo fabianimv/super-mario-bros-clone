@@ -1,6 +1,6 @@
 [package]
 name = "plomero-engine"
-version = "3.8.1"
+version = "3.9.0"
 edition = "2021"
 description = "Motor Rust 60 Hz de Reinos Abiertos (nativo en iOS y wasm2js en Expo Go)"
 

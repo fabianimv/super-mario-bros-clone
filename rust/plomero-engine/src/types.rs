@@ -16,18 +16,20 @@ pub enum RealmId {
     Clock = 4,
     Music = 5,
     Ice = 6,
+    Volcano = 7,
 }
 
 impl RealmId {
     pub fn from_index(idx: usize) -> Self {
-        match idx % 7 {
+        match idx % 8 {
             0 => RealmId::Roots,
             1 => RealmId::Ink,
             2 => RealmId::Magnet,
             3 => RealmId::Storm,
             4 => RealmId::Clock,
             5 => RealmId::Music,
-            _ => RealmId::Ice,
+            6 => RealmId::Ice,
+            _ => RealmId::Volcano,
         }
     }
 
@@ -40,6 +42,7 @@ impl RealmId {
             RealmId::Clock => "clock",
             RealmId::Music => "music",
             RealmId::Ice => "ice",
+            RealmId::Volcano => "volcano",
         }
     }
 }
